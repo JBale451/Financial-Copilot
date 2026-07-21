@@ -1,0 +1,148 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNlTzQU/NSXJYp15waoTmHm",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/JBale451/financial-copilot-gemini/blob/main/financial_copilot_gemini.ipynb%E2%81%A0\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import os\n",
+        "from google import genai\n",
+        "from google.colab import userdata\n",
+        "from PIL import Image\n",
+        "\n",
+        "# 1. Recupero chiave API\n",
+        "api_key = userdata.get('Gemini_API_Key_2')\n",
+        "\n",
+        "# 2. Inizializzazione Client\n",
+        "client = genai.Client(api_key=api_key)\n",
+        "\n",
+        "# 3. Immagine\n",
+        "image_path = \"grafico_test.jpeg\"\n",
+        "\n",
+        "try:\n",
+        "    image = Image.open(image_path)\n",
+        "    print(f\"✅ Immagine '{image_path}' pronta.\")\n",
+        "\n",
+        "    # 4. Chiamata con parametro 'model' corretto\n",
+        "    response = client.models.generate_content(\n",
+        "        model=\"gemini-3.5-flash\",\n",
+        "        contents=[\n",
+        "            image,\n",
+        "            \"\"\"Agisci come un esperto analista finanziario.\n",
+        "            Analizza questo grafico/documento e fornisci:\n",
+        "            1. Una descrizione sintetica di cosa rappresenta.\n",
+        "            2. I dati numerici principali visibili (prezzi, date, ricavi).\n",
+        "            3. Una breve analisi dei trend (rialzista, ribassista, stabile).\n",
+        "            4. Un consiglio su quali altri dati monitorare.\"\"\"\n",
+        "        ]\n",
+        "    )\n",
+        "\n",
+        "    print(\"\\n\" + \"=\"*50)\n",
+        "    print(\"📈 ANALISI DEL COPILOT FINANZIARIO\")\n",
+        "    print(\"=\"*50)\n",
+        "    print(response.text)\n",
+        "\n",
+        "except Exception as e:\n",
+        "    print(f\"❌ Errore: {e}\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "CZzytNR6XT5Z",
+        "outputId": "6549efa3-37b2-45ef-ad8e-65b47858be56"
+      },
+      "execution_count": 39,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "✅ Immagine 'grafico_test.jpeg' pronta.\n",
+            "\n",
+            "==================================================\n",
+            "📈 ANALISI DEL COPILOT FINANZIARIO\n",
+            "==================================================\n",
+            "Ecco un'analisi finanziaria professionale del grafico fornito, strutturata secondo i punti richiesti.\n",
+            "\n",
+            "---\n",
+            "\n",
+            "### 1. Descrizione sintetica del grafico\n",
+            "Il documento mostra il grafico delle performance dell'indice **S&P 500 (Standard and Poor's 500)**, espresso in USD, su un orizzonte temporale di **10 anni**. \n",
+            "*Nota di rilevanza analitica:* Il grafico mostra una linea temporale che si estende fino al **2026**. Poiché l'anno corrente è il 2024, questo grafico include proiezioni future, dati simulati o fa riferimento a uno scenario ipotetico/backtest di una piattaforma di simulazione.\n",
+            "\n",
+            "---\n",
+            "\n",
+            "### 2. Dati numerici principali\n",
+            "Dall'interfaccia si evincono i seguenti dati chiave:\n",
+            "\n",
+            "*   **Valore Ultimo (Prezzo di chiusura/corrente):** 7.443,28 USD (con una variazione indicata di +5,268).\n",
+            "*   **Dati della sessione corrente:**\n",
+            "    *   **Apertura (Open):** 7.489,18 USD\n",
+            "    *   **Massimo (High):** 7.513,23 USD\n",
+            "    *   **Minimo (Low):** 7.440,53 USD\n",
+            "*   **Intervallo a 52 settimane (1 anno):**\n",
+            "    *   **Massimo (52W H):** 7.620,90 USD\n",
+            "    *   **Minimo (52W L):** 6.212,69 USD\n",
+            "*   **Volumi di scambio:**\n",
+            "    *   **Volume corrente (Vol):** 2,727 miliardi (2,727B)\n",
+            "    *   **Volume medio (Avg Vol):** 5,564 miliardi (5,564B) — *il volume attuale è significativamente inferiore alla media.*\n",
+            "*   **Metriche non disponibili (indicate con \"-\"):** P/E (Rapporto Prezzo/Utili), Mkt Cap (Capitalizzazione), Yield (Rendimento da dividendo), Beta ed EPS (Utili per azione), in quanto si tratta di un indice paniere e non di una singola azione (sebbene alcune piattaforme calcolino i valori aggregati, qui non sono mostrati).\n",
+            "\n",
+            "---\n",
+            "\n",
+            "### 3. Analisi dei Trend\n",
+            "L'andamento dell'indice mostra tre macro-fasi distinte su base decennale:\n",
+            "\n",
+            "*   **Trend di Lungo Termine (Riazista/Bullish):** Dal 2016 al 2026 proiettato, l'indice mostra un trend primario nettamente rialzista, passando da valori inferiori a 3.400 USD fino a sfiorare i 7.690 USD.\n",
+            "*   **Correzioni storiche rilevanti:**\n",
+            "    1.  **Fase 2020 (Crollo Pandemico):** Si nota una brusca correzione a \"V\" nel 2020, seguita da un rapidissimo recupero e da un rally accelerato fino alla fine del 2021.\n",
+            "    2.  **Fase 2022 (Bear Market):** Una correzione prolungata durante il 2022, dovuta presumibilmente al ciclo di rialzo dei tassi di interesse, con successiva fase di accumulazione e ripartenza nel 2023.\n",
+            "    3.  **Fase 2024-2025:** Una correzione temporanea seguita da un fortissimo impulso rialzista che spinge l'indice verso nuovi massimi storici vicino a quota 7.600 USD.\n",
+            "*   **Trend di Breve Termine (Consolidamento):** Attualmente l'indice quota a 7.443,28 USD, in lieve ribasso rispetto al massimo a 52 settimane (7.620,90 USD), indicando una fase di moderato storno o consolidamento laterale dopo il rally recente.\n",
+            "\n",
+            "---\n",
+            "\n",
+            "### 4. Consigli su altri dati da monitorare\n",
+            "Per completare l'analisi e prendere decisioni d'investimento informate su questo indice, si consiglia di monitorare:\n",
+            "\n",
+            "1.  **Indicatori Tecnici di Momentum:** \n",
+            "    *   **RSI (Relative Strength Index) a 14 periodi:** per capire se l'indice è in condizioni di ipercomprato (sopra 70) o ipervenduto (sotto 30).\n",
+            "    *   **Medie Mobili Semplici (SMA a 50 e 200 giorni):** per confermare la tenuta del trend rialzista di medio e lungo termine.\n",
+            "2.  **Dati Macroeconomici USA:**\n",
+            "    *   **Decisioni sui tassi d'interesse della Federal Reserve (Fed):** i mercati azionari sono estremamente sensibili al costo del denaro.\n",
+            "    *   **Dati sull'inflazione (CPI) e sul mercato del lavoro (Non-Farm Payrolls):** che guidano le scelte della Fed.\n",
+            "3.  **Volatilità (Indice VIX):**\n",
+            "    *   Spesso chiamato il \"termometro della paura\", un VIX basso indica compiacimento del mercato, mentre picchi del VIX coincidono con i minimi di periodo dell'S&P 500.\n",
+            "4.  **Earnings Season (Utili societari):**\n",
+            "    *   Le performance finanziarie trimestrali delle aziende a mega-capitalizzazione (le cosiddette \"Magnificent 7\" come Microsoft, Apple, Nvidia, ecc.), che pesano in modo sproporzionato sull'andamento dell'indice.\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
