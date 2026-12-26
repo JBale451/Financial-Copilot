@@ -1,33 +1,43 @@
 # Financial Copilot with Gemini Vision
 
-A Python application designed to automate multimodal financial analysis of charts, documents, and market data using the official Google GenAI SDK (`google-genai`) and **Gemini Vision** models.
+A Python application designed to automate multimodal financial analysis of charts, documents and market data using the official Google GenAI SDK (`google-genai`) and **Gemini Vision** models.
 
-# Overview
+## Overview
 
-The **Financial Copilot** leverages Gemini's visual and analytical capabilities to process screenshots and extract key insights from financial charts (e.g., S&P 500, stocks, equity indices).
+The **Financial Copilot** processes screenshots and extracts key insights from financial charts (for example S&P 500, stocks and equity indices). In a few seconds, the system:
 
-In a few seconds, the system:
-- **Identifies the financial asset** and the displayed timeframe.
-- **Extracts price and volume metrics** (Current price, Open, High, Low, 52-Week Range, Trading volume).
-- **Performs trend analysis** across short, medium, and long-term horizons (identifying bullish, bearish, or consolidation phases).
-- **Provides analytical recommendations** on macro data and technical indicators (RSI, VIX, FED interest rate decisions).
+- identifies the financial asset and displayed timeframe;
+- extracts price and volume metrics (current price, open, high, low, 52-week range and trading volume);
+- analyses short-, medium- and long-term trends, identifying bullish, bearish or consolidation phases;
+- summarises relevant macro and technical indicators such as RSI, VIX and Federal Reserve rate decisions.
 
-# Tech Stack & Requirements
+## Example output
 
-- **Language:** Python 3.10+
-- **Python Libraries:**
-  - `google-genai` (Official Google GenAI SDK)
-  - `Pillow` (PIL for image processing)
-  - `google.colab` (for secure API key management via `userdata`)
-- **AI Model:** `gemini-3.5-flash`
+For a chart screenshot, the notebook returns a structured summary covering the asset, timeframe, key price levels, trend direction, notable indicators and points requiring further analysis. The output is designed to support research and learning, not to replace independent investment judgement.
 
-# Setup & Execution
+## Tech stack
 
-### 1. Prerequisites and API Key
-Ensure you have a Google Gemini API Key. In Google Colab, store your key under **Secrets** (the key icon in the left sidebar) named `Gemini_API_Key_2` (or update the key name in the script).
+- Python 3.10+
+- `google-genai` (official Google GenAI SDK)
+- `Pillow` for image processing
+- Google Colab secrets for API-key management
 
-### 2. Install Dependencies
-Run the following command inside your notebook cell to install the required SDK:
+## Setup
+
+Install dependencies:
 
 ```bash
-pip install google-genai pillow
+pip install -r requirements.txt
+```
+
+Store your Gemini API key in Google Colab Secrets as `Gemini_API_Key_2`, or update the key name in the notebook. Then open `financial_copilot_gemini.ipynb` and run the cells in order.
+
+## Limitations
+
+- Results depend on image quality and on the information visible in the screenshot.
+- Market data extracted from an image may be incomplete or outdated.
+- Model outputs can contain errors and should be checked against primary sources.
+
+## Disclaimer
+
+This project is for research and educational purposes only. It does not provide investment advice or personal recommendations.
